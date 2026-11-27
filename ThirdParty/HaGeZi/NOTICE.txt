@@ -1,0 +1,7 @@
+HaGeZi DNS Blocklists — NSFW domain list
+Source: https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/nsfw-onlydomains.txt
+Project: https://github.com/hagezi/dns-blocklists
+Downloaded: 2026-11-27
+Upstream version: 2026.1126.1547.22 (80,515 entries)
+License: GNU GPL v3; full upstream license included in this directory.
+Unmodified snapshot. Not automatically updated. Report false positives to the upstream issue tracker.

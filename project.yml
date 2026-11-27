@@ -1,0 +1,95 @@
+name: PurityWatch
+options:
+  bundleIdPrefix: dev.puritywatch
+  deploymentTarget:
+    macOS: '15.0'
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+    ENABLE_HARDENED_RUNTIME: YES
+    CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
+    MARKETING_VERSION: '0.1.0'
+    CURRENT_PROJECT_VERSION: '15'
+targets:
+  PurityWatch:
+    type: application
+    platform: macOS
+    sources: [MacApp, Sources/PurityLock, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.puritywatch.mac
+        CURRENT_PROJECT_VERSION: '23'
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        MARKETING_VERSION: '0.4.0'
+        CODE_SIGN_ENTITLEMENTS: Config/App.entitlements
+      configs:
+        Debug:
+          CODE_SIGN_ENTITLEMENTS: Config/App-Development.entitlements
+    info:
+      path: Config/App-Info.plist
+      properties:
+        CFBundleDisplayName: Purity Watch
+        PurityWatchSigningTeam: $(DEVELOPMENT_TEAM)
+        CFBundlePackageType: APPL
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSSystemExtensionUsageDescription: Purity Watch filters network connections to blocked domains.
+        LSApplicationCategoryType: public.app-category.utilities
+    dependencies:
+      - target: PurityWatchFilter
+        embed: true
+        codeSign: true
+  PurityWatchFilter:
+    productName: dev.puritywatch.mac.filter
+    type: system-extension
+    platform: macOS
+    sources:
+      - FilterExtension
+      - Shared
+      - Sources/PurityCore
+      - Sources/PurityLock
+      - path: Config/blocked-domains.txt
+        buildPhase: resources
+      - path: Config/restricted-services.txt
+        buildPhase: resources
+      - path: Config/restricted-search-hosts.txt
+        buildPhase: resources
+      - path: Config/safe-search-routing.json
+        buildPhase: resources
+      - path: ThirdParty/HaGeZi/nsfw-domains.txt
+        buildPhase: resources
+      - path: ThirdParty/OISD
+        buildPhase: resources
+      - path: ThirdParty/HaGeZi/LICENSE
+        buildPhase: resources
+      - path: ThirdParty/HaGeZi/NOTICE.txt
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_NAME: dev.puritywatch.mac.filter
+        PRODUCT_MODULE_NAME: PurityWatchFilter
+        PRODUCT_BUNDLE_IDENTIFIER: dev.puritywatch.mac.filter
+        CODE_SIGN_ENTITLEMENTS: Config/Filter.entitlements
+      configs:
+        Debug:
+          CODE_SIGN_ENTITLEMENTS: Config/Filter-Development.entitlements
+    info:
+      path: Config/Filter-Info.plist
+      properties:
+        CFBundleDisplayName: Purity Watch Filter
+        NSSystemExtensionUsageDescription: Purity Watch blocks network connections to restricted domains.
+        PurityWatchSigningTeam: $(DEVELOPMENT_TEAM)
+        CFBundlePackageType: SYSX
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NetworkExtension:
+          NEMachServiceName: $(TeamIdentifierPrefix)dev.puritywatch.mac.filter.v$(CURRENT_PROJECT_VERSION)
+          NEProviderClasses:
+            com.apple.networkextension.filter-data: $(PRODUCT_MODULE_NAME).FilterDataProvider
+schemes:
+  PurityWatch:
+    build:
+      targets:
+        PurityWatch: all

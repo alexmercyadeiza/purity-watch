@@ -1,0 +1,13 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Swift unit tests
+        run: swift test
+      - name: SafeSearch hosts installer tests
+        run: python3 -m unittest discover -s Tests -p 'test_*.py'

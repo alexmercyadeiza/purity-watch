@@ -1,0 +1,2 @@
+# Local test fixture only; not bundled in the installed filter.
+example.com

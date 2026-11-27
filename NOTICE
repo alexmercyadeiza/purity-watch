@@ -1,0 +1,13 @@
+Purity Watch
+Copyright (C) 2026 Alex Mercy Adeiza and contributors.
+Project source is licensed under GNU GPL version 3. See LICENSE.
+
+Bundled third-party data:
+- HaGeZi DNS Blocklists: https://github.com/hagezi/dns-blocklists
+  GPL-3.0; original license and notice in ThirdParty/HaGeZi.
+- OISD NSFW by Stephan van Ruth: https://github.com/sjhgvr/oisd
+  GPL-3.0; original license and notice in ThirdParty/OISD.
+
+The blue shield app artwork was generated with an image generation tool;
+creation and revision prompts are retained in Design/.
+Apple system symbols and platform frameworks are supplied by macOS.

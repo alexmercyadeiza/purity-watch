@@ -1,0 +1,7 @@
+OISD NSFW by Stephan van Ruth — https://oisd.nl/
+Source: https://nsfw.oisd.nl/
+License: GPL-3.0, included as OISD-LICENSE.txt.
+The bundled oisd-nsfw.txt is an unmodified upstream snapshot. Purity Watch
+parses its domain rules, merges them with HaGeZi, and removes redundant rules
+at runtime. Both original feed snapshots are retained in the update cache.
+Upstream repository and license: https://github.com/sjhgvr/oisd

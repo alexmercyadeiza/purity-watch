@@ -1,0 +1,1 @@
+# Exact outright search blocks. Google hosts now use safe-search-routing.json.

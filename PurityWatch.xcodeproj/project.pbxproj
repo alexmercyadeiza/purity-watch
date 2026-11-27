@@ -1,0 +1,610 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		018C03944DC8FE4ED3D493BD /* OISD-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 63711FF09CB5F0A36C485451 /* OISD-LICENSE.txt */; };
+		02639997572C7F6FB3D39B90 /* OISD-NOTICE.txt in Resources */ = {isa = PBXBuildFile; fileRef = DAE56555821BFB4E9ACFB7CB /* OISD-NOTICE.txt */; };
+		0E60DBA98DE0BC99B77A13E1 /* ProtectedPINStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0D0D58C0477F88035D3F0AD /* ProtectedPINStorage.swift */; };
+		15A96D260CB464009E45DC4D /* ProtectionGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C932F7A88B1C36B8D293D7E /* ProtectionGate.swift */; };
+		19952CF7A3431C4BF29D4E26 /* FeedStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BC6110FC91DFF9B6722EC5A /* FeedStatus.swift */; };
+		1C260618CEA67D4879F49EAE /* safe-search-routing.json in Resources */ = {isa = PBXBuildFile; fileRef = 00571E714DF2DB16D7D2ADB5 /* safe-search-routing.json */; };
+		1FD6782EFFB088A96869A416 /* restricted-search-hosts.txt in Resources */ = {isa = PBXBuildFile; fileRef = 60C8B33599B159C25FA0F9A6 /* restricted-search-hosts.txt */; };
+		2C8064C3C2256BB8C72FD53A /* PINVault.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE31527C95601137668253DC /* PINVault.swift */; };
+		3059FEE47E8D081A0F6DBFAE /* PINVault.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE31527C95601137668253DC /* PINVault.swift */; };
+		3D13D61446371376F110F916 /* ConnectionHostname.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12FB9FDC908A600AE316CCB2 /* ConnectionHostname.swift */; };
+		4ED91FF6A30BCA8CBA74ECB4 /* UpdateNotice.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB8B6C0ECD8D166F76466671 /* UpdateNotice.swift */; };
+		52D09E1CB227EB6240A55D8E /* FilterDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1EE05D3B9308E5A3B80462E /* FilterDataProvider.swift */; };
+		52EEC60895856645C8828B38 /* SafeSearchRouting.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADAE71846946BC3853DF80DD /* SafeSearchRouting.swift */; };
+		592900EE2AFFB5B837F4E0D7 /* NOTICE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 5E0C71613F9E7E5C040F2970 /* NOTICE.txt */; };
+		5B66BA76B53C44273EE1F248 /* FeedPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9599975E3EC7C681C237F69D /* FeedPolicy.swift */; };
+		6265DDD0280D99E31EC7B8B2 /* PurityWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0097902CAB1293DFE0EF6A /* PurityWatchApp.swift */; };
+		6752BD8E159A9F785DDABE5D /* FeedUpdateEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B95725C3AD6142A825AF424 /* FeedUpdateEngine.swift */; };
+		6C7597EF296A7A71D2B6F3B8 /* UpdateNotifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FA7ADDFDBC6B411F4C992F6 /* UpdateNotifications.swift */; };
+		6E47624D79D3E629FC22E49F /* restricted-services.txt in Resources */ = {isa = PBXBuildFile; fileRef = 58CF452FB75867922D87BE5B /* restricted-services.txt */; };
+		7C3161FF66970E4FBA77D122 /* UpdateNotice.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB8B6C0ECD8D166F76466671 /* UpdateNotice.swift */; };
+		7F9D5E17184BC1122C2D295A /* blocked-domains.txt in Resources */ = {isa = PBXBuildFile; fileRef = 0436CBB7806C7B3F3A3E5108 /* blocked-domains.txt */; };
+		86CA6C1899CFB687EA715B32 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 54789DBE6618F463C21085F4 /* Assets.xcassets */; };
+		878248CD020ADBBB769920FC /* FeedStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BC6110FC91DFF9B6722EC5A /* FeedStatus.swift */; };
+		8BD19442C63B8BBA4A8FB91A /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = A13EF841532502A7D9B4B433 /* main.swift */; };
+		923330BE18BE2F5B1650797E /* ProtectedPINStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0D0D58C0477F88035D3F0AD /* ProtectedPINStorage.swift */; };
+		934E9F5760A16F4DC26BD452 /* ProtectionGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C932F7A88B1C36B8D293D7E /* ProtectionGate.swift */; };
+		95178BD21FEF752E7F9BC2FC /* nsfw-domains.txt in Resources */ = {isa = PBXBuildFile; fileRef = 5CE66E605B3528BEEA0ED61A /* nsfw-domains.txt */; };
+		C10172132B5A83C7BF3D68B5 /* oisd-nsfw.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8B4438D5FD4CB3CDAB171795 /* oisd-nsfw.txt */; };
+		CB5014DBC940F7418640CA5F /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = D7E54D18D4D3F2E0E172F0B2 /* LICENSE */; };
+		DAB5AD27DA5BA5C89817500D /* ProtectionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E688EDC7DAB299C3EFAC7FB0 /* ProtectionService.swift */; };
+		DF48636A7FFAF2B4FA169BCF /* FeedDownloader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72E74B0BA26CDEE2C8464778 /* FeedDownloader.swift */; };
+		E160362E1740DD9833B67245 /* WebRestrictionPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 645BAD2CDCC6F2067E6B138B /* WebRestrictionPolicy.swift */; };
+		E7BF5C3A9C7E7E577685A694 /* dev.puritywatch.mac.filter.systemextension in Embed System Extensions */ = {isa = PBXBuildFile; fileRef = DFF4C2B3D18F8E24B0A797A9 /* dev.puritywatch.mac.filter.systemextension */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		F1F186506F71F69865E4C61B /* FilterController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8796B2F584FAD25D32F362E5 /* FilterController.swift */; };
+		F48F8EB2C7986638E99F0807 /* DomainPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EABA3E4B030141D68E18F3D /* DomainPolicy.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		655C4344EEC9F89E39354652 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 71C661FF72B0AC0BD1B40FA2 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B72BFE1588D7EC48327458FE;
+			remoteInfo = PurityWatchFilter;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		B5F553DF5E5950853A1EDB89 /* Embed System Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(SYSTEM_EXTENSIONS_FOLDER_PATH)";
+			dstSubfolderSpec = 16;
+			files = (
+				E7BF5C3A9C7E7E577685A694 /* dev.puritywatch.mac.filter.systemextension in Embed System Extensions */,
+			);
+			name = "Embed System Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		00571E714DF2DB16D7D2ADB5 /* safe-search-routing.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "safe-search-routing.json"; sourceTree = "<group>"; };
+		0436CBB7806C7B3F3A3E5108 /* blocked-domains.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "blocked-domains.txt"; sourceTree = "<group>"; };
+		0C932F7A88B1C36B8D293D7E /* ProtectionGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProtectionGate.swift; sourceTree = "<group>"; };
+		12FB9FDC908A600AE316CCB2 /* ConnectionHostname.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionHostname.swift; sourceTree = "<group>"; };
+		1BC6110FC91DFF9B6722EC5A /* FeedStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedStatus.swift; sourceTree = "<group>"; };
+		1EABA3E4B030141D68E18F3D /* DomainPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DomainPolicy.swift; sourceTree = "<group>"; };
+		2D99403B3D3248F6512D7572 /* PurityWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PurityWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2FA7ADDFDBC6B411F4C992F6 /* UpdateNotifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateNotifications.swift; sourceTree = "<group>"; };
+		54789DBE6618F463C21085F4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		58CF452FB75867922D87BE5B /* restricted-services.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "restricted-services.txt"; sourceTree = "<group>"; };
+		5CE66E605B3528BEEA0ED61A /* nsfw-domains.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "nsfw-domains.txt"; sourceTree = "<group>"; };
+		5E0C71613F9E7E5C040F2970 /* NOTICE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = NOTICE.txt; sourceTree = "<group>"; };
+		60C8B33599B159C25FA0F9A6 /* restricted-search-hosts.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "restricted-search-hosts.txt"; sourceTree = "<group>"; };
+		63711FF09CB5F0A36C485451 /* OISD-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "OISD-LICENSE.txt"; sourceTree = "<group>"; };
+		645BAD2CDCC6F2067E6B138B /* WebRestrictionPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebRestrictionPolicy.swift; sourceTree = "<group>"; };
+		6B95725C3AD6142A825AF424 /* FeedUpdateEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedUpdateEngine.swift; sourceTree = "<group>"; };
+		72E74B0BA26CDEE2C8464778 /* FeedDownloader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedDownloader.swift; sourceTree = "<group>"; };
+		8796B2F584FAD25D32F362E5 /* FilterController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterController.swift; sourceTree = "<group>"; };
+		8B4438D5FD4CB3CDAB171795 /* oisd-nsfw.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "oisd-nsfw.txt"; sourceTree = "<group>"; };
+		9599975E3EC7C681C237F69D /* FeedPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedPolicy.swift; sourceTree = "<group>"; };
+		A13EF841532502A7D9B4B433 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		ADAE71846946BC3853DF80DD /* SafeSearchRouting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafeSearchRouting.swift; sourceTree = "<group>"; };
+		CA0097902CAB1293DFE0EF6A /* PurityWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurityWatchApp.swift; sourceTree = "<group>"; };
+		CB8B6C0ECD8D166F76466671 /* UpdateNotice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateNotice.swift; sourceTree = "<group>"; };
+		D1EE05D3B9308E5A3B80462E /* FilterDataProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterDataProvider.swift; sourceTree = "<group>"; };
+		D7E54D18D4D3F2E0E172F0B2 /* LICENSE */ = {isa = PBXFileReference; path = LICENSE; sourceTree = "<group>"; };
+		DAE56555821BFB4E9ACFB7CB /* OISD-NOTICE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "OISD-NOTICE.txt"; sourceTree = "<group>"; };
+		DFF4C2B3D18F8E24B0A797A9 /* dev.puritywatch.mac.filter.systemextension */ = {isa = PBXFileReference; explicitFileType = "wrapper.system-extension"; includeInIndex = 0; path = dev.puritywatch.mac.filter.systemextension; sourceTree = BUILT_PRODUCTS_DIR; };
+		E688EDC7DAB299C3EFAC7FB0 /* ProtectionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProtectionService.swift; sourceTree = "<group>"; };
+		EE31527C95601137668253DC /* PINVault.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PINVault.swift; sourceTree = "<group>"; };
+		F0D0D58C0477F88035D3F0AD /* ProtectedPINStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProtectedPINStorage.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		359E71C82624F780A87DC473 /* PurityCore */ = {
+			isa = PBXGroup;
+			children = (
+				12FB9FDC908A600AE316CCB2 /* ConnectionHostname.swift */,
+				1EABA3E4B030141D68E18F3D /* DomainPolicy.swift */,
+				9599975E3EC7C681C237F69D /* FeedPolicy.swift */,
+				ADAE71846946BC3853DF80DD /* SafeSearchRouting.swift */,
+				645BAD2CDCC6F2067E6B138B /* WebRestrictionPolicy.swift */,
+			);
+			name = PurityCore;
+			path = Sources/PurityCore;
+			sourceTree = "<group>";
+		};
+		508EFF4D98AC2862F5ED2C52 /* OISD */ = {
+			isa = PBXGroup;
+			children = (
+				63711FF09CB5F0A36C485451 /* OISD-LICENSE.txt */,
+				DAE56555821BFB4E9ACFB7CB /* OISD-NOTICE.txt */,
+				8B4438D5FD4CB3CDAB171795 /* oisd-nsfw.txt */,
+			);
+			name = OISD;
+			path = ThirdParty/OISD;
+			sourceTree = "<group>";
+		};
+		509B322E4467F71CD9BB1105 /* MacApp */ = {
+			isa = PBXGroup;
+			children = (
+				54789DBE6618F463C21085F4 /* Assets.xcassets */,
+				8796B2F584FAD25D32F362E5 /* FilterController.swift */,
+				CA0097902CAB1293DFE0EF6A /* PurityWatchApp.swift */,
+				2FA7ADDFDBC6B411F4C992F6 /* UpdateNotifications.swift */,
+			);
+			path = MacApp;
+			sourceTree = "<group>";
+		};
+		6DA7D7E266EC9776D62108BC /* FilterExtension */ = {
+			isa = PBXGroup;
+			children = (
+				72E74B0BA26CDEE2C8464778 /* FeedDownloader.swift */,
+				6B95725C3AD6142A825AF424 /* FeedUpdateEngine.swift */,
+				D1EE05D3B9308E5A3B80462E /* FilterDataProvider.swift */,
+				A13EF841532502A7D9B4B433 /* main.swift */,
+				E688EDC7DAB299C3EFAC7FB0 /* ProtectionService.swift */,
+			);
+			path = FilterExtension;
+			sourceTree = "<group>";
+		};
+		A8E6A244507E6BEC550953AF /* HaGeZi */ = {
+			isa = PBXGroup;
+			children = (
+				D7E54D18D4D3F2E0E172F0B2 /* LICENSE */,
+				5E0C71613F9E7E5C040F2970 /* NOTICE.txt */,
+				5CE66E605B3528BEEA0ED61A /* nsfw-domains.txt */,
+			);
+			name = HaGeZi;
+			path = ThirdParty/HaGeZi;
+			sourceTree = "<group>";
+		};
+		AAC7856D76CC1909E985ABA6 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				0436CBB7806C7B3F3A3E5108 /* blocked-domains.txt */,
+				60C8B33599B159C25FA0F9A6 /* restricted-search-hosts.txt */,
+				58CF452FB75867922D87BE5B /* restricted-services.txt */,
+				00571E714DF2DB16D7D2ADB5 /* safe-search-routing.json */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		BF44A2B5CFDA03E44AB85B1E /* PurityLock */ = {
+			isa = PBXGroup;
+			children = (
+				EE31527C95601137668253DC /* PINVault.swift */,
+				F0D0D58C0477F88035D3F0AD /* ProtectedPINStorage.swift */,
+				0C932F7A88B1C36B8D293D7E /* ProtectionGate.swift */,
+			);
+			name = PurityLock;
+			path = Sources/PurityLock;
+			sourceTree = "<group>";
+		};
+		D66624D12079305CDFEB6A2D = {
+			isa = PBXGroup;
+			children = (
+				AAC7856D76CC1909E985ABA6 /* Config */,
+				6DA7D7E266EC9776D62108BC /* FilterExtension */,
+				A8E6A244507E6BEC550953AF /* HaGeZi */,
+				509B322E4467F71CD9BB1105 /* MacApp */,
+				508EFF4D98AC2862F5ED2C52 /* OISD */,
+				359E71C82624F780A87DC473 /* PurityCore */,
+				BF44A2B5CFDA03E44AB85B1E /* PurityLock */,
+				F42CEF0B38ACEFAA9755E444 /* Shared */,
+				E5064CE1D802A63F2E927B86 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E5064CE1D802A63F2E927B86 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				DFF4C2B3D18F8E24B0A797A9 /* dev.puritywatch.mac.filter.systemextension */,
+				2D99403B3D3248F6512D7572 /* PurityWatch.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		F42CEF0B38ACEFAA9755E444 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				1BC6110FC91DFF9B6722EC5A /* FeedStatus.swift */,
+				CB8B6C0ECD8D166F76466671 /* UpdateNotice.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A0A7EF78AE7C5366E784769B /* PurityWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 50454C1C14ACA857650FA5B1 /* Build configuration list for PBXNativeTarget "PurityWatch" */;
+			buildPhases = (
+				F9CB15D97EB346A123C3840C /* Sources */,
+				121F1D715C40306BBB5B36B0 /* Resources */,
+				B5F553DF5E5950853A1EDB89 /* Embed System Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CA37267E4A9E61EFECA7799F /* PBXTargetDependency */,
+			);
+			name = PurityWatch;
+			packageProductDependencies = (
+			);
+			productName = PurityWatch;
+			productReference = 2D99403B3D3248F6512D7572 /* PurityWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B72BFE1588D7EC48327458FE /* PurityWatchFilter */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6A0746285D7C3C334F139687 /* Build configuration list for PBXNativeTarget "PurityWatchFilter" */;
+			buildPhases = (
+				12290EF8F7B7FAD27A81A610 /* Sources */,
+				77EABD39577F6B64D4C1EEB2 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PurityWatchFilter;
+			packageProductDependencies = (
+			);
+			productName = PurityWatchFilter;
+			productReference = DFF4C2B3D18F8E24B0A797A9 /* dev.puritywatch.mac.filter.systemextension */;
+			productType = "com.apple.product-type.system-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		71C661FF72B0AC0BD1B40FA2 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					A0A7EF78AE7C5366E784769B = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					B72BFE1588D7EC48327458FE = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 72A1C2A4494EC0C9B41BAE64 /* Build configuration list for PBXProject "PurityWatch" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = D66624D12079305CDFEB6A2D;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = E5064CE1D802A63F2E927B86 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A0A7EF78AE7C5366E784769B /* PurityWatch */,
+				B72BFE1588D7EC48327458FE /* PurityWatchFilter */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		121F1D715C40306BBB5B36B0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				86CA6C1899CFB687EA715B32 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		77EABD39577F6B64D4C1EEB2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CB5014DBC940F7418640CA5F /* LICENSE in Resources */,
+				592900EE2AFFB5B837F4E0D7 /* NOTICE.txt in Resources */,
+				018C03944DC8FE4ED3D493BD /* OISD-LICENSE.txt in Resources */,
+				02639997572C7F6FB3D39B90 /* OISD-NOTICE.txt in Resources */,
+				7F9D5E17184BC1122C2D295A /* blocked-domains.txt in Resources */,
+				95178BD21FEF752E7F9BC2FC /* nsfw-domains.txt in Resources */,
+				C10172132B5A83C7BF3D68B5 /* oisd-nsfw.txt in Resources */,
+				1FD6782EFFB088A96869A416 /* restricted-search-hosts.txt in Resources */,
+				6E47624D79D3E629FC22E49F /* restricted-services.txt in Resources */,
+				1C260618CEA67D4879F49EAE /* safe-search-routing.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		12290EF8F7B7FAD27A81A610 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3D13D61446371376F110F916 /* ConnectionHostname.swift in Sources */,
+				F48F8EB2C7986638E99F0807 /* DomainPolicy.swift in Sources */,
+				DF48636A7FFAF2B4FA169BCF /* FeedDownloader.swift in Sources */,
+				5B66BA76B53C44273EE1F248 /* FeedPolicy.swift in Sources */,
+				878248CD020ADBBB769920FC /* FeedStatus.swift in Sources */,
+				6752BD8E159A9F785DDABE5D /* FeedUpdateEngine.swift in Sources */,
+				52D09E1CB227EB6240A55D8E /* FilterDataProvider.swift in Sources */,
+				3059FEE47E8D081A0F6DBFAE /* PINVault.swift in Sources */,
+				923330BE18BE2F5B1650797E /* ProtectedPINStorage.swift in Sources */,
+				15A96D260CB464009E45DC4D /* ProtectionGate.swift in Sources */,
+				DAB5AD27DA5BA5C89817500D /* ProtectionService.swift in Sources */,
+				52EEC60895856645C8828B38 /* SafeSearchRouting.swift in Sources */,
+				4ED91FF6A30BCA8CBA74ECB4 /* UpdateNotice.swift in Sources */,
+				E160362E1740DD9833B67245 /* WebRestrictionPolicy.swift in Sources */,
+				8BD19442C63B8BBA4A8FB91A /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F9CB15D97EB346A123C3840C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				19952CF7A3431C4BF29D4E26 /* FeedStatus.swift in Sources */,
+				F1F186506F71F69865E4C61B /* FilterController.swift in Sources */,
+				2C8064C3C2256BB8C72FD53A /* PINVault.swift in Sources */,
+				0E60DBA98DE0BC99B77A13E1 /* ProtectedPINStorage.swift in Sources */,
+				934E9F5760A16F4DC26BD452 /* ProtectionGate.swift in Sources */,
+				6265DDD0280D99E31EC7B8B2 /* PurityWatchApp.swift in Sources */,
+				7C3161FF66970E4FBA77D122 /* UpdateNotice.swift in Sources */,
+				6C7597EF296A7A71D2B6F3B8 /* UpdateNotifications.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		CA37267E4A9E61EFECA7799F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B72BFE1588D7EC48327458FE /* PurityWatchFilter */;
+			targetProxy = 655C4344EEC9F89E39354652 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0724F24D88014D59A8E6800C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/Filter.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = "Config/Filter-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.puritywatch.mac.filter;
+				PRODUCT_MODULE_NAME = PurityWatchFilter;
+				PRODUCT_NAME = dev.puritywatch.mac.filter;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		2ACB165644A0786984AA0326 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 15;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		34ADBDAC06DE1CDD61951276 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "Config/Filter-Development.entitlements";
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = "Config/Filter-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.puritywatch.mac.filter;
+				PRODUCT_MODULE_NAME = PurityWatchFilter;
+				PRODUCT_NAME = dev.puritywatch.mac.filter;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		45583E559AB4DF59BF2BAA0A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "Config/App-Development.entitlements";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 23;
+				INFOPLIST_FILE = "Config/App-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.4.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.puritywatch.mac;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		B53B9BE7AA021AF25D645644 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 15;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		CD7C57F6D3701A878FDA023F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/App.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 23;
+				INFOPLIST_FILE = "Config/App-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.4.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.puritywatch.mac;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		50454C1C14ACA857650FA5B1 /* Build configuration list for PBXNativeTarget "PurityWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				45583E559AB4DF59BF2BAA0A /* Debug */,
+				CD7C57F6D3701A878FDA023F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6A0746285D7C3C334F139687 /* Build configuration list for PBXNativeTarget "PurityWatchFilter" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				34ADBDAC06DE1CDD61951276 /* Debug */,
+				0724F24D88014D59A8E6800C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		72A1C2A4494EC0C9B41BAE64 /* Build configuration list for PBXProject "PurityWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B53B9BE7AA021AF25D645644 /* Debug */,
+				2ACB165644A0786984AA0326 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 71C661FF72B0AC0BD1B40FA2 /* Project object */;
+}

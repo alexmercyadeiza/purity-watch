@@ -1,0 +1,4 @@
+Edited with the built-in image_gen tool.
+Output: puritywatch-icon-blue-small-shield.png
+
+Edit this macOS app icon. Reduce ONLY the central 3D shield emblem to 78% of its current width and height, centered on the same tile, giving it noticeably more blue breathing room on all sides. Preserve the shield's exact half-light-blue half-sapphire design, glossy bevels, materials and lighting. Preserve the outer rounded-square blue tile's size, position, shape, gradient, depth and overall canvas dimensions. Fill the area revealed around the smaller shield seamlessly with the existing blue tile background. Preserve real alpha transparency outside the tile. No text or additional symbols.

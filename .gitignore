@@ -1,0 +1,29 @@
+.build/
+build/
+DerivedData/
+.DS_Store
+*.xcuserstate
+xcuserdata/
+build-*/
+
+# Local release output and machine-specific validation records
+dist/
+release/
+*.xcarchive
+*.dmg
+*.pkg
+*.zip
+*.log
+Tests/Manual/
+__pycache__/
+*.pyc
+# Signing material and local configuration must never be published
+.env
+.env.*
+*.p12
+*.pfx
+*.p8
+*.key
+*.mobileprovision
+*.provisionprofile
+ExportOptions.local.plist

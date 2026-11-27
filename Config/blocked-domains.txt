@@ -1,0 +1,8 @@
+# Custom supplemental domain rules. Each entry includes its subdomains.
+# The main adult-domain policy is ThirdParty/HaGeZi/nsfw-domains.txt.
+pornhub.com
+xvideos.com
+xnxx.com
+xhamster.com
+redtube.com
+youporn.com

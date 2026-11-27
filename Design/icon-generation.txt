@@ -1,0 +1,10 @@
+Generated with the built-in image_gen tool.
+Source: puritywatch-icon-blue.png
+
+Use case: stylized-concept
+Asset type: production macOS application icon for Purity Watch, square 1024 by 1024.
+Primary request: a beautifully crafted blue 3D shield app icon, immediately recognizable at small Dock sizes.
+Composition: one centered macOS rounded-square tile, front view with very subtle dimensional depth. Tile occupies about 82% of the canvas with transparent safe margins and a restrained soft shadow. Inside the tile, a single large upright shield, symmetrical curved shoulders, central top peak and gently pointed lower tip. The shield is the only symbol. Echo a vertically half-filled shield: left face luminous ice blue, right face rich sapphire blue, framed by a thick glossy beveled pale-blue rim.
+Style: refined native macOS 3D icon, sculpted glass and satin enamel, crisp silhouette, tactile depth, tasteful studio highlights from upper left. Cobalt-to-deep-blue rounded-square background tile, softly beveled edges, subtle reflected blue light. Beautifully balanced, simple and bold rather than busy.
+Palette: blue only, from icy azure highlights to cobalt and deep navy shadows.
+Constraints: real transparent background outside the tile; no text, no letters, no watermark, no padlock, no checkmark, no extra objects, no screenshot or device mockup. Square canvas, centered, no clipping.
