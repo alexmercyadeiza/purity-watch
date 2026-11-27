@@ -6,6 +6,6 @@ let package = Package(
                .executable(name: "purity-check", targets: ["PurityCheck"])],
     targets: [.target(name: "PurityCore"), .target(name: "PurityStatus", path: "Shared"), .target(name: "PurityLock"),
               .executableTarget(name: "PurityCheck", dependencies: ["PurityCore"]),
-              .testTarget(name: "PurityStatusTests", dependencies: ["PurityStatus"]),
+              .testTarget(name: "PurityStatusTests", dependencies: ["PurityStatus", "PurityCore"]),
               .testTarget(name: "PurityCoreTests", dependencies: ["PurityCore"]),
               .testTarget(name: "PurityLockTests", dependencies: ["PurityLock"])])

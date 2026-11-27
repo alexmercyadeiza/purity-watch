@@ -7,6 +7,7 @@ final class FilterDataProvider: NEFilterDataProvider {
     private let policyLock = NSLock()
     private var updater: FeedUpdateEngine?
     private var policy: WebRestrictionPolicy?
+    private var additionalPolicy: AdditionalServicePolicy?
     private var searchRouting: SafeSearchRouting?
     private let logger = Logger(subsystem: "dev.puritywatch.mac.filter", category: "enforcement")
 
@@ -32,7 +33,14 @@ final class FilterDataProvider: NEFilterDataProvider {
                   let searchURL = Bundle.main.url(forResource: "restricted-search-hosts", withExtension: "txt") else {
                 throw NSError(domain: "PurityWatch", code: 5, userInfo: [NSLocalizedDescriptionKey: "Strict service policy is missing."])
             }
-            let serviceRules = try String(contentsOf: serviceURL, encoding: .utf8)
+            let inventory = try DomainPolicy(text: String(contentsOf: serviceURL, encoding: .utf8))
+            guard Set(inventory.domains) == Set(ServiceCatalog.all.flatMap(\.domains)) else {
+                throw ServiceAccessFailure("Service inventory does not match the visible catalog.")
+            }
+            let serviceRules = ServiceCatalog.permanentDomains.joined(separator: "\n")
+            let additional = try AdditionalServicePolicy(services: Dictionary(uniqueKeysWithValues:
+                ServiceCatalog.optional.map { ($0.id, $0.domains) }))
+            policyLock.withLock { additionalPolicy = additional }
             let searchRules = try String(contentsOf: searchURL, encoding: .utf8)
             guard let routingURL = Bundle.main.url(forResource: "safe-search-routing", withExtension: "json") else {
                 throw NSError(domain: "PurityWatch", code: 6, userInfo: [NSLocalizedDescriptionKey: "SafeSearch routing policy is missing."])
@@ -46,7 +54,7 @@ final class FilterDataProvider: NEFilterDataProvider {
             }
             updater = engine
             FeedService.shared.attach(engine)
-            logger.notice("Loaded automatic HaGeZi + OISD updates and enforced SafeSearch (policy 14)")
+            logger.notice("Loaded automatic HaGeZi + OISD updates and enforced SafeSearch (policy 16)")
             // Evaluate each connection in the provider; the policy is not limited
             // by the 1000-entry NEFilterSettings network-rule array.
             apply(NEFilterSettings(rules: [], defaultAction: .filterData),
@@ -66,7 +74,7 @@ final class FilterDataProvider: NEFilterDataProvider {
     }
 
     override func handleNewFlow(_ flow: NEFilterFlow) -> NEFilterNewFlowVerdict {
-        guard policyLock.withLock({ policy != nil && searchRouting != nil }) else { return .drop() }
+        guard policyLock.withLock({ policy != nil && searchRouting != nil && additionalPolicy != nil }) else { return .drop() }
         if ProtectionService.shared.isPaused { return .allow() }
         let hostname = (flow as? NEFilterSocketFlow)?.remoteHostname
         if let hostname {
@@ -84,7 +92,7 @@ final class FilterDataProvider: NEFilterDataProvider {
     }
 
     override func handleOutboundData(from flow: NEFilterFlow, readBytesStartOffset offset: Int, readBytes: Data) -> NEFilterDataVerdict {
-        guard policyLock.withLock({ policy != nil && searchRouting != nil }) else { return .drop() }
+        guard policyLock.withLock({ policy != nil && searchRouting != nil && additionalPolicy != nil }) else { return .drop() }
         if ProtectionService.shared.isPaused { return .allow() }
         guard offset == 0 else {
             logger.error("Rejected unexpected inspection offset: \(offset)")
@@ -110,7 +118,7 @@ final class FilterDataProvider: NEFilterDataProvider {
            case let .hostPort(host, _) = socket.remoteFlowEndpoint {
             address = host.debugDescription
         }
-        let (policy, searchRouting) = policyLock.withLock { (self.policy, self.searchRouting) }
+        let (policy, searchRouting, additional) = policyLock.withLock { (self.policy, self.searchRouting, self.additionalPolicy) }
         switch searchRouting?.decision(for: hostname, remoteAddress: address) {
         case .blocked:
             logger.notice("Blocked unrestricted search route: \(hostname, privacy: .public)")
@@ -120,6 +128,10 @@ final class FilterDataProvider: NEFilterDataProvider {
         }
         if let rule = policy?.matchingRule(for: hostname) {
             logger.notice("Blocked hostname by rule: \(rule, privacy: .public)")
+            return true
+        }
+        if let service = additional?.blockedService(for: hostname, unlocked: ProtectionService.shared.unlockedServices) {
+            logger.notice("Blocked optional service: \(service, privacy: .public)")
             return true
         }
         return false

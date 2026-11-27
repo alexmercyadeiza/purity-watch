@@ -9,6 +9,7 @@ A native macOS menu-bar app and system-wide network filter for reducing access t
 - Browser-independent filtering using a macOS Network Extension.
 - HaGeZi NSFW and OISD NSFW feeds, automatically checked every 24 hours, with validation, deduplication and last-known-good fallback.
 - A menu-bar shield that stays running when the dashboard or Dock window closes.
+- Visible, individually controllable social/media, search-engine and web-tool blocks. Unlocking requires your PIN; blocking again does not.
 - Four-digit PIN verification in the system extension, protected storage, persistent retry limits, and no in-app PIN reset.
 - PIN-authorized pause without stopping feed updates. Restarting the filter or Mac resumes blocking.
 - Local notifications for completed updates and detected protection disablement.
@@ -23,6 +24,10 @@ Download a distribution DMG from [Releases](https://github.com/alexmercyadeiza/p
 3. Approve the network/system extension in macOS and allow notifications and launch at login when prompted.
 4. Install SafeSearch routing as described below. Without routing, the filter rejects ordinary connections to managed search endpoints.
 5. Confirm the app shows **Protection enabled** and **PIN enforced by background service**.
+
+Choose **Manage…** under **Social & service blocks** to see every extra restriction. Unlocking YouTube, for example, allows its listed video/image delivery domains while keeping other services and adult-domain rules blocked. Each unlock requires the existing PIN and is saved across app/filter/Mac restarts. **Block** strengthens protection and needs no PIN. Adult and bypass blocks shown under **Always blocked** are not optional service exceptions. SafeSearch remains enforced for the supported routes.
+
+PW cannot classify individual posts, images or videos inside an unlocked service. Changing a service setting affects new connections; restarting the browser closes existing connections. Corrupt/unreadable service settings revert to blocked behavior and cannot authorize an unlock.
 
 Closing the dashboard keeps the shield running. **Pause** requires your PIN; **Resume** does not. The system extension continues updating feeds while paused. SafeSearch routing remains installed independently of a pause. Connections already allowed during a pause are not forcibly disconnected on resume.
 
@@ -39,7 +44,7 @@ sudo python3 Scripts/configure-safe-search.py --apply
 
 The installer validates the managed block, refuses conflicting entries, backs up the original hosts file, preserves unrelated entries, and replaces the file atomically. Administrator authentication is handled locally by macOS. Never send your password or PIN to an issue tracker.
 
-Routes apply across browsers for supported engines. The current configuration supports Google Search and Brave Search; other engines and selected mixed-content sites in `Config/restricted-services.txt` are blocked. Hosts endpoint IPs require maintenance if providers change them. SafeSearch can still miss explicit content.
+Routes apply across browsers for supported engines. The current configuration supports Google Search and Brave Search; other engines and selected mixed-content sites in `Config/restricted-services.txt` are blocked by default and appear in the service manager. `Shared/ServiceCatalog.swift` groups every extra rule into a visible service. The provider validates that the catalog covers the inventory exactly. Hosts endpoint IPs require maintenance if providers change them. SafeSearch can still miss explicit content.
 
 To remove only the SafeSearch hosts block:
 

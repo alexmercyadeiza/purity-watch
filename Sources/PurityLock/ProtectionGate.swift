@@ -22,5 +22,11 @@ public final class ProtectionGate: @unchecked Sendable {
     public func resume() {
         control.withLock { state.withLock { paused = false } }
     }
+    public func authorize(pin: String, now: Date = Date(), action: () throws -> Void) throws {
+        try control.withLock {
+            try vault.verify(pin, now: now)
+            try action()
+        }
+    }
     // Pauses deliberately do not survive extension restarts or Mac restarts.
 }

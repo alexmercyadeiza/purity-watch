@@ -6,9 +6,12 @@ import Darwin
 /// Tests use a private temporary directory owned by the current test process.
 public final class ProtectedPINStorage: PINStorage {
     private let directory: URL
-    private var url: URL { directory.appendingPathComponent("pin.json") }
-    public init(directory: URL) throws {
+    private let filename: String
+    private var url: URL { directory.appendingPathComponent(filename) }
+    public init(directory: URL, filename: String = "pin.json") throws {
+        guard ["pin.json", "services.json"].contains(filename) else { throw PINError.corrupt }
         self.directory = directory
+        self.filename = filename
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true,
             attributes: [.posixPermissions: 0o700])
         try validate(directory, directory: true)

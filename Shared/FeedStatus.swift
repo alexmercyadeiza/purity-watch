@@ -5,6 +5,7 @@ import Foundation
     func protectionStatus(reply: @escaping (Data) -> Void)
     func importPINRecord(_ record: Data, reply: @escaping (String?) -> Void)
     func pauseProtection(_ pin: String, reply: @escaping (String?) -> Void)
+    func setServiceBlocked(_ serviceID: String, blocked: Bool, pin: String, reply: @escaping (String?) -> Void)
     func resumeProtection(reply: @escaping () -> Void)
     func checkNow(reply: @escaping () -> Void)
 }
@@ -54,4 +55,6 @@ struct ProtectionStatus: Codable {
     let configured: Bool
     let paused: Bool
     let error: String?
+    var unlockedServices: [String] = []
+    var serviceError: String? = nil
 }

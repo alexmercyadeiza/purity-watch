@@ -14,6 +14,8 @@
 		19952CF7A3431C4BF29D4E26 /* FeedStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BC6110FC91DFF9B6722EC5A /* FeedStatus.swift */; };
 		1C260618CEA67D4879F49EAE /* safe-search-routing.json in Resources */ = {isa = PBXBuildFile; fileRef = 00571E714DF2DB16D7D2ADB5 /* safe-search-routing.json */; };
 		1FD6782EFFB088A96869A416 /* restricted-search-hosts.txt in Resources */ = {isa = PBXBuildFile; fileRef = 60C8B33599B159C25FA0F9A6 /* restricted-search-hosts.txt */; };
+		2404D8CCF51059226680BAD7 /* ServiceSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC69AF16590F05739FDA623A /* ServiceSettingsView.swift */; };
+		29F915B0087E8173EE604067 /* ServiceAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31FAF520D588A7B0096A1D1F /* ServiceAccess.swift */; };
 		2C8064C3C2256BB8C72FD53A /* PINVault.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE31527C95601137668253DC /* PINVault.swift */; };
 		3059FEE47E8D081A0F6DBFAE /* PINVault.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE31527C95601137668253DC /* PINVault.swift */; };
 		3D13D61446371376F110F916 /* ConnectionHostname.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12FB9FDC908A600AE316CCB2 /* ConnectionHostname.swift */; };
@@ -22,19 +24,23 @@
 		52EEC60895856645C8828B38 /* SafeSearchRouting.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADAE71846946BC3853DF80DD /* SafeSearchRouting.swift */; };
 		592900EE2AFFB5B837F4E0D7 /* NOTICE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 5E0C71613F9E7E5C040F2970 /* NOTICE.txt */; };
 		5B66BA76B53C44273EE1F248 /* FeedPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9599975E3EC7C681C237F69D /* FeedPolicy.swift */; };
+		6151FFBB0E994AB677AF45CC /* ServiceCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8A3275226BB794F6EF59385 /* ServiceCatalog.swift */; };
 		6265DDD0280D99E31EC7B8B2 /* PurityWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0097902CAB1293DFE0EF6A /* PurityWatchApp.swift */; };
 		6752BD8E159A9F785DDABE5D /* FeedUpdateEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B95725C3AD6142A825AF424 /* FeedUpdateEngine.swift */; };
 		6C7597EF296A7A71D2B6F3B8 /* UpdateNotifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FA7ADDFDBC6B411F4C992F6 /* UpdateNotifications.swift */; };
 		6E47624D79D3E629FC22E49F /* restricted-services.txt in Resources */ = {isa = PBXBuildFile; fileRef = 58CF452FB75867922D87BE5B /* restricted-services.txt */; };
+		77C56FB8B219851C3A04994F /* ServiceAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31FAF520D588A7B0096A1D1F /* ServiceAccess.swift */; };
 		7C3161FF66970E4FBA77D122 /* UpdateNotice.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB8B6C0ECD8D166F76466671 /* UpdateNotice.swift */; };
 		7F9D5E17184BC1122C2D295A /* blocked-domains.txt in Resources */ = {isa = PBXBuildFile; fileRef = 0436CBB7806C7B3F3A3E5108 /* blocked-domains.txt */; };
 		86CA6C1899CFB687EA715B32 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 54789DBE6618F463C21085F4 /* Assets.xcassets */; };
 		878248CD020ADBBB769920FC /* FeedStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BC6110FC91DFF9B6722EC5A /* FeedStatus.swift */; };
+		89185AD672E6FC253E4B3AA8 /* ServiceCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8A3275226BB794F6EF59385 /* ServiceCatalog.swift */; };
 		8BD19442C63B8BBA4A8FB91A /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = A13EF841532502A7D9B4B433 /* main.swift */; };
 		923330BE18BE2F5B1650797E /* ProtectedPINStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0D0D58C0477F88035D3F0AD /* ProtectedPINStorage.swift */; };
 		934E9F5760A16F4DC26BD452 /* ProtectionGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C932F7A88B1C36B8D293D7E /* ProtectionGate.swift */; };
 		95178BD21FEF752E7F9BC2FC /* nsfw-domains.txt in Resources */ = {isa = PBXBuildFile; fileRef = 5CE66E605B3528BEEA0ED61A /* nsfw-domains.txt */; };
 		C10172132B5A83C7BF3D68B5 /* oisd-nsfw.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8B4438D5FD4CB3CDAB171795 /* oisd-nsfw.txt */; };
+		C2B7344F4135EF757BA5145D /* AdditionalServicePolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2200FCEC8F49BD41C9BD107A /* AdditionalServicePolicy.swift */; };
 		CB5014DBC940F7418640CA5F /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = D7E54D18D4D3F2E0E172F0B2 /* LICENSE */; };
 		DAB5AD27DA5BA5C89817500D /* ProtectionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E688EDC7DAB299C3EFAC7FB0 /* ProtectionService.swift */; };
 		DF48636A7FFAF2B4FA169BCF /* FeedDownloader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72E74B0BA26CDEE2C8464778 /* FeedDownloader.swift */; };
@@ -75,8 +81,10 @@
 		12FB9FDC908A600AE316CCB2 /* ConnectionHostname.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionHostname.swift; sourceTree = "<group>"; };
 		1BC6110FC91DFF9B6722EC5A /* FeedStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedStatus.swift; sourceTree = "<group>"; };
 		1EABA3E4B030141D68E18F3D /* DomainPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DomainPolicy.swift; sourceTree = "<group>"; };
+		2200FCEC8F49BD41C9BD107A /* AdditionalServicePolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdditionalServicePolicy.swift; sourceTree = "<group>"; };
 		2D99403B3D3248F6512D7572 /* PurityWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PurityWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2FA7ADDFDBC6B411F4C992F6 /* UpdateNotifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateNotifications.swift; sourceTree = "<group>"; };
+		31FAF520D588A7B0096A1D1F /* ServiceAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceAccess.swift; sourceTree = "<group>"; };
 		54789DBE6618F463C21085F4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		58CF452FB75867922D87BE5B /* restricted-services.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "restricted-services.txt"; sourceTree = "<group>"; };
 		5CE66E605B3528BEEA0ED61A /* nsfw-domains.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "nsfw-domains.txt"; sourceTree = "<group>"; };
@@ -90,9 +98,11 @@
 		8B4438D5FD4CB3CDAB171795 /* oisd-nsfw.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "oisd-nsfw.txt"; sourceTree = "<group>"; };
 		9599975E3EC7C681C237F69D /* FeedPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedPolicy.swift; sourceTree = "<group>"; };
 		A13EF841532502A7D9B4B433 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		A8A3275226BB794F6EF59385 /* ServiceCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceCatalog.swift; sourceTree = "<group>"; };
 		ADAE71846946BC3853DF80DD /* SafeSearchRouting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafeSearchRouting.swift; sourceTree = "<group>"; };
 		CA0097902CAB1293DFE0EF6A /* PurityWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurityWatchApp.swift; sourceTree = "<group>"; };
 		CB8B6C0ECD8D166F76466671 /* UpdateNotice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateNotice.swift; sourceTree = "<group>"; };
+		CC69AF16590F05739FDA623A /* ServiceSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceSettingsView.swift; sourceTree = "<group>"; };
 		D1EE05D3B9308E5A3B80462E /* FilterDataProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterDataProvider.swift; sourceTree = "<group>"; };
 		D7E54D18D4D3F2E0E172F0B2 /* LICENSE */ = {isa = PBXFileReference; path = LICENSE; sourceTree = "<group>"; };
 		DAE56555821BFB4E9ACFB7CB /* OISD-NOTICE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "OISD-NOTICE.txt"; sourceTree = "<group>"; };
@@ -106,6 +116,7 @@
 		359E71C82624F780A87DC473 /* PurityCore */ = {
 			isa = PBXGroup;
 			children = (
+				2200FCEC8F49BD41C9BD107A /* AdditionalServicePolicy.swift */,
 				12FB9FDC908A600AE316CCB2 /* ConnectionHostname.swift */,
 				1EABA3E4B030141D68E18F3D /* DomainPolicy.swift */,
 				9599975E3EC7C681C237F69D /* FeedPolicy.swift */,
@@ -133,6 +144,7 @@
 				54789DBE6618F463C21085F4 /* Assets.xcassets */,
 				8796B2F584FAD25D32F362E5 /* FilterController.swift */,
 				CA0097902CAB1293DFE0EF6A /* PurityWatchApp.swift */,
+				CC69AF16590F05739FDA623A /* ServiceSettingsView.swift */,
 				2FA7ADDFDBC6B411F4C992F6 /* UpdateNotifications.swift */,
 			);
 			path = MacApp;
@@ -178,6 +190,7 @@
 				EE31527C95601137668253DC /* PINVault.swift */,
 				F0D0D58C0477F88035D3F0AD /* ProtectedPINStorage.swift */,
 				0C932F7A88B1C36B8D293D7E /* ProtectionGate.swift */,
+				31FAF520D588A7B0096A1D1F /* ServiceAccess.swift */,
 			);
 			name = PurityLock;
 			path = Sources/PurityLock;
@@ -211,6 +224,7 @@
 			isa = PBXGroup;
 			children = (
 				1BC6110FC91DFF9B6722EC5A /* FeedStatus.swift */,
+				A8A3275226BB794F6EF59385 /* ServiceCatalog.swift */,
 				CB8B6C0ECD8D166F76466671 /* UpdateNotice.swift */,
 			);
 			path = Shared;
@@ -329,6 +343,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C2B7344F4135EF757BA5145D /* AdditionalServicePolicy.swift in Sources */,
 				3D13D61446371376F110F916 /* ConnectionHostname.swift in Sources */,
 				F48F8EB2C7986638E99F0807 /* DomainPolicy.swift in Sources */,
 				DF48636A7FFAF2B4FA169BCF /* FeedDownloader.swift in Sources */,
@@ -341,6 +356,8 @@
 				15A96D260CB464009E45DC4D /* ProtectionGate.swift in Sources */,
 				DAB5AD27DA5BA5C89817500D /* ProtectionService.swift in Sources */,
 				52EEC60895856645C8828B38 /* SafeSearchRouting.swift in Sources */,
+				29F915B0087E8173EE604067 /* ServiceAccess.swift in Sources */,
+				6151FFBB0E994AB677AF45CC /* ServiceCatalog.swift in Sources */,
 				4ED91FF6A30BCA8CBA74ECB4 /* UpdateNotice.swift in Sources */,
 				E160362E1740DD9833B67245 /* WebRestrictionPolicy.swift in Sources */,
 				8BD19442C63B8BBA4A8FB91A /* main.swift in Sources */,
@@ -357,6 +374,9 @@
 				0E60DBA98DE0BC99B77A13E1 /* ProtectedPINStorage.swift in Sources */,
 				934E9F5760A16F4DC26BD452 /* ProtectionGate.swift in Sources */,
 				6265DDD0280D99E31EC7B8B2 /* PurityWatchApp.swift in Sources */,
+				77C56FB8B219851C3A04994F /* ServiceAccess.swift in Sources */,
+				89185AD672E6FC253E4B3AA8 /* ServiceCatalog.swift in Sources */,
+				2404D8CCF51059226680BAD7 /* ServiceSettingsView.swift in Sources */,
 				7C3161FF66970E4FBA77D122 /* UpdateNotice.swift in Sources */,
 				6C7597EF296A7A71D2B6F3B8 /* UpdateNotifications.swift in Sources */,
 			);
@@ -426,7 +446,7 @@
 				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 15;
+				CURRENT_PROJECT_VERSION = 16;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -475,7 +495,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = "Config/App-Development.entitlements";
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 23;
+				CURRENT_PROJECT_VERSION = 24;
 				INFOPLIST_FILE = "Config/App-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -523,7 +543,7 @@
 				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 15;
+				CURRENT_PROJECT_VERSION = 16;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -562,7 +582,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Config/App.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 23;
+				CURRENT_PROJECT_VERSION = 24;
 				INFOPLIST_FILE = "Config/App-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

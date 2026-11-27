@@ -9,8 +9,15 @@ final class FilterController: NSObject, ObservableObject, OSSystemExtensionReque
     let notifications = UpdateNotifications()
     @Published var protectedPINStatus: ProtectionStatus?
     private var protectionRequestPending = false
+    private var protectionRevision = 0
     private var protectionWasHealthy = UserDefaults.standard.bool(forKey: "protectionPreviouslyEnabled.v1")
     private var protectionAlertSent = false
+    var unlockedServiceIDs: Set<String> { Set(protectedPINStatus?.unlockedServices ?? []) }
+    var blockedServiceCount: Int { ServiceCatalog.optionalIDs.subtracting(unlockedServiceIDs).count }
+    var canManageServices: Bool {
+        protectedPINStatus?.configured == true && protectedPINStatus?.error == nil &&
+        protectedPINStatus?.serviceError == nil && !busy && !needsPolicyUpdate
+    }
     var protectionPaused: Bool { protectedPINStatus?.paused == true }
     var pinEnforcementText: String {
         if let error = protectedPINStatus?.error { return error }
@@ -170,7 +177,27 @@ final class FilterController: NSObject, ObservableObject, OSSystemExtensionReque
             self.busy = false
             if let error { completion(.failure(error)) }
             else {
-                self.protectedPINStatus = ProtectionStatus(configured: true, paused: true, error: nil)
+                self.protectedPINStatus = ProtectionStatus(configured: true, paused: true, error: nil, unlockedServices: self.protectedPINStatus?.unlockedServices ?? [])
+                completion(.success(()))
+            }
+            self.refresh()
+        }
+    }
+    func setServiceBlocked(_ service: ServiceDefinition, blocked: Bool, pin: String = "",
+                           completion: @escaping (Result<Void, Error>) -> Void) {
+        guard canManageServices, service.canUnlock else {
+            completion(.failure(ServiceUIError("Service settings are unavailable. Refresh status or apply the filter update."))); return
+        }
+        busy = true
+        protectionCommand({ proxy, finish in
+            proxy.setServiceBlocked(service.id, blocked: blocked, pin: pin, reply: finish)
+        }) { error in
+            self.busy = false
+            if let error { completion(.failure(error)) }
+            else {
+                var ids = self.unlockedServiceIDs
+                if blocked { ids.remove(service.id) } else { ids.insert(service.id) }
+                self.protectedPINStatus?.unlockedServices = ids.sorted()
                 completion(.success(()))
             }
             self.refresh()
@@ -181,12 +208,13 @@ final class FilterController: NSObject, ObservableObject, OSSystemExtensionReque
         protectionCommand({ proxy, finish in proxy.resumeProtection { finish(nil) } }) { error in
             self.busy = false
             if let error { self.message = error.localizedDescription }
-            else { self.protectedPINStatus = ProtectionStatus(configured: true, paused: false, error: nil) }
+            else { self.protectedPINStatus = ProtectionStatus(configured: true, paused: false, error: nil, unlockedServices: self.protectedPINStatus?.unlockedServices ?? []) }
             self.refresh()
         }
     }
     private func protectionCommand(_ action: @escaping (FeedServiceProtocol, @escaping (String?) -> Void) -> Void,
                                    completion: @escaping (Error?) -> Void) {
+        protectionRevision += 1
         let connection = protectionConnection()
         var finished = false
         let finish: (String?) -> Void = { error in
@@ -215,6 +243,7 @@ final class FilterController: NSObject, ObservableObject, OSSystemExtensionReque
     private func refreshProtectedPIN() {
         guard !protectionRequestPending, !busy else { return }
         protectionRequestPending = true
+        let revision = protectionRevision
         let connection = protectionConnection()
         var finished = false
         let finish: (Data?) -> Void = { data in
@@ -222,6 +251,9 @@ final class FilterController: NSObject, ObservableObject, OSSystemExtensionReque
                 guard !finished else { return }; finished = true
                 self.protectionRequestPending = false
                 connection.invalidate()
+                guard revision == self.protectionRevision else {
+                    self.refreshProtectedPIN(); return
+                }
                 if let data, let status = try? JSONDecoder().decode(ProtectionStatus.self, from: data) {
                     self.protectedPINStatus = status
                     if status.configured && status.error == nil {
@@ -336,4 +368,9 @@ final class FilterController: NSObject, ObservableObject, OSSystemExtensionReque
             self.refresh()
         }
     }
+}
+
+private struct ServiceUIError: LocalizedError {
+    let errorDescription: String?
+    init(_ message: String) { errorDescription = message }
 }

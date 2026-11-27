@@ -154,6 +154,9 @@ final class FeedService: NSObject, FeedServiceProtocol, NSXPCListenerDelegate {
     func pauseProtection(_ pin: String, reply: @escaping (String?) -> Void) {
         ProtectionService.shared.pause(pin, reply: reply)
     }
+    func setServiceBlocked(_ serviceID: String, blocked: Bool, pin: String, reply: @escaping (String?) -> Void) {
+        ProtectionService.shared.setServiceBlocked(serviceID, blocked: blocked, pin: pin, reply: reply)
+    }
     func resumeProtection(reply: @escaping () -> Void) { ProtectionService.shared.resume(reply: reply) }
     func checkNow(reply: @escaping () -> Void) { lock.withLock { engine }?.checkNow(); reply() }
 }

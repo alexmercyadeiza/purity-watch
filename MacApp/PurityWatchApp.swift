@@ -20,6 +20,11 @@ struct PurityWatchApp: App {
                 Button("Close to menu bar") { NSApp.terminate(nil) }.keyboardShortcut("q")
             }
         }
+        Window("Blocked services", id: "services") {
+            ServiceSettingsView(controller: controller)
+        }
+        .defaultSize(width: 620, height: 660)
+        .windowResizability(.contentSize)
         MenuBarExtra {
             ShieldMenu(controller: controller)
         } label: {
@@ -82,6 +87,11 @@ private struct ShieldMenu: View {
         Text(controller.pinReady ? "PIN protection is set" : "PIN setup needed")
         Divider()
         Button("Open Purity Watch") { show() }
+        Button("Manage blocked services…") {
+            NSApp.setActivationPolicy(.regular)
+            openWindow(id: "services")
+            NSApp.activate(ignoringOtherApps: true)
+        }
         if controller.configurationEnabled == true && !controller.protectionPaused {
             Button(controller.pinReady ? "Pause with PIN…" : "Set up PIN…") { show(); controller.presentDeactivation() }
                 .disabled(controller.busy)
@@ -117,6 +127,21 @@ private struct Dashboard: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             protection
+            Panel("Social & service blocks") {
+                HStack(alignment: .top) {
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(controller.protectedPINStatus == nil ? "Checking service settings…" :
+                            "\(controller.blockedServiceCount) of \(ServiceCatalog.optional.count) extra blocks on")
+                            .font(.callout.weight(.medium))
+                        Text("YouTube, Instagram, Reddit, X, and more.")
+                            .font(.caption).foregroundStyle(.secondary)
+                        Text("Unlock individual services with your PIN.")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    Button("Manage…") { openWindow(id: "services") }
+                }
+            }
             FeedUpdateSummary(controller: controller)
             footer
         }
