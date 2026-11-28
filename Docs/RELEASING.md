@@ -38,6 +38,8 @@ xcrun stapler validate release/notarized/PurityWatch.app
 spctl --assess --type execute -vv release/notarized/PurityWatch.app
 ```
 
+If the command-line exporter cannot see an account that works in Xcode, open the archive in Organizer and choose **Distribute App → Direct Distribution**. Wait for **Ready to distribute**, then export the notarized app. Organizer imports archives into `~/Library/Developer/Xcode/Archives`; use that imported archive for subsequent export commands. The exact signed app under its `Submissions/<submission ID>/` directory can also be copied and stapled with `xcrun stapler staple` after acceptance, followed by the same validation checks.
+
 Upload success alone is not notarization acceptance. Inspect app and extension signatures/entitlements and confirm the distribution has no `get-task-allow` entitlement.
 
 When only cloud signing is available, package the verified, stapled app:
