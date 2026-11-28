@@ -16,6 +16,15 @@ Purity Watch — macOS 15 or later
 4. Confirm the app reports Protection enabled and PIN enforced by background
    service. Open Services to inspect optional blocks. Unlocks require your PIN.
 
+Upgrading from an Apple Development-signed test build on the same Mac:
+If the app reports Protection needs attention after applying the update, macOS
+may retain the old development signature in its filter registration. In System
+Settings > Network > VPN & Filters, select ONLY Purity Watch domain filter and
+remove that registration. Return to PW, refresh, Activate, and Allow filtering.
+This recreates the registration and does not reset the existing PIN/service
+choices. Protection is off until activation completes; confirm Protection enabled.
+Ordinary Developer ID-to-Developer ID upgrades do not normally need this step.
+
 Closing the window or choosing Dock Quit keeps the menu-bar app running.
 Allowing a service allows its content; PW cannot filter individual posts/images.
 Lists update daily. Domain filtering cannot guarantee blocking all adult content,
