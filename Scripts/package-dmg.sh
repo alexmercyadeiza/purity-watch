@@ -11,7 +11,7 @@ repo="$(cd "$(dirname "$0")/.." && pwd)"
 [[ -d "$app/Contents" ]] || { echo 'App bundle not found' >&2; exit 1; }
 [[ "$identity" == --notarized-app || "$identity" == 'Developer ID Application:'* ]] || { echo 'A Developer ID Application identity is required.' >&2; exit 1; }
 /usr/bin/codesign --verify --deep --strict "$app"
-/usr/bin/codesign -dv "$app" 2>&1 | /usr/bin/grep -q 'Authority=Developer ID Application:' || {
+/usr/bin/codesign -dvv "$app" 2>&1 | /usr/bin/grep 'Authority=Developer ID Application:' >/dev/null || {
   echo 'The app itself must first be exported with Developer ID signing.' >&2; exit 1;
 }
 if [[ "$identity" == --notarized-app ]]; then
