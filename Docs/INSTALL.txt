@@ -1,0 +1,33 @@
+Purity Watch — macOS 15 or later
+
+1. Drag PurityWatch.app to Applications. Launch it from Applications.
+2. Set your private four-digit PIN, then activate protection. Approve the
+   network/system extension in macOS Settings. Allow notifications and login
+   startup when prompted.
+3. Install SafeSearch routing. Python 3 and administrator access are required.
+   In Terminal, change to the SafeSearch folder on this disk image and run:
+
+   python3 Scripts/configure-safe-search.py --preview
+   sudo python3 Scripts/configure-safe-search.py --apply
+
+   Review the preview first. Enter your Mac password locally when prompted.
+   If Python 3 is unavailable, install it from https://www.python.org/downloads/macos/
+   Google/Brave Search may be unavailable until this setup is complete.
+4. Confirm the app reports Protection enabled and PIN enforced by background
+   service. Open Services to inspect optional blocks. Unlocks require your PIN.
+
+Closing the window or choosing Dock Quit keeps the menu-bar app running.
+Allowing a service allows its content; PW cannot filter individual posts/images.
+Lists update daily. Domain filtering cannot guarantee blocking all adult content,
+VPNs or proxies. Administrators can disable/remove protection.
+
+SafeSearch remains installed when protection is paused or the app is removed.
+To remove just its hosts-file routes, from this disk's SafeSearch folder run:
+   sudo python3 Scripts/configure-safe-search.py --remove
+To uninstall the app, disable its filter/extension through macOS with admin
+authorization before removing it. There is no in-app PIN reset.
+
+This beta contains a Developer ID-signed app and system extension. The app is
+notarized by Apple and has a stapled ticket. For the cloud-signed distribution,
+the DMG container is not separately signed or notarized. Do not disable Gatekeeper.
+Source, updates and limitations: https://github.com/alexmercyadeiza/purity-watch

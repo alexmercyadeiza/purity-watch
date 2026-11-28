@@ -8,10 +8,18 @@ import ServiceManagement
 struct PurityWatchApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     @StateObject private var controller = FilterController.shared
+    @StateObject private var navigation = AppNavigation()
 
     var body: some Scene {
         Window("Purity Watch", id: "dashboard") {
-            Dashboard(controller: controller)
+            NavigationStack(path: $navigation.path) {
+                Dashboard(controller: controller)
+                    .navigationDestination(for: AppRoute.self) { route in
+                        switch route {
+                        case .services: ServiceSettingsView(controller: controller)
+                        }
+                    }
+            }
         }
         .defaultSize(width: 530, height: 590)
         .windowResizability(.contentSize)
@@ -20,13 +28,8 @@ struct PurityWatchApp: App {
                 Button("Close to menu bar") { NSApp.terminate(nil) }.keyboardShortcut("q")
             }
         }
-        Window("Blocked services", id: "services") {
-            ServiceSettingsView(controller: controller)
-        }
-        .defaultSize(width: 620, height: 660)
-        .windowResizability(.contentSize)
         MenuBarExtra {
-            ShieldMenu(controller: controller)
+            ShieldMenu(controller: controller, navigation: navigation)
         } label: {
             Image(nsImage: Self.menuBarShield)
                 .accessibilityLabel("Purity Watch — \(controller.headline)")
@@ -43,6 +46,13 @@ struct PurityWatchApp: App {
         image.isTemplate = true
         return image
     }()
+}
+
+enum AppRoute: Hashable { case services }
+
+/// In-window navigation shared with the menu bar so it can open a specific page.
+final class AppNavigation: ObservableObject {
+    @Published var path: [AppRoute] = []
 }
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
@@ -81,19 +91,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
 private struct ShieldMenu: View {
     @ObservedObject var controller: FilterController
+    @ObservedObject var navigation: AppNavigation
     @Environment(\.openWindow) private var openWindow
     var body: some View {
         Text(controller.headline)
         Text(controller.pinReady ? "PIN protection is set" : "PIN setup needed")
         Divider()
-        Button("Open Purity Watch") { show() }
-        Button("Manage blocked services…") {
-            NSApp.setActivationPolicy(.regular)
-            openWindow(id: "services")
-            NSApp.activate(ignoringOtherApps: true)
-        }
+        Button("Open Purity Watch") { navigation.path = []; show() }
+        Button("Manage blocked services…") { navigation.path = [.services]; show() }
         if controller.configurationEnabled == true && !controller.protectionPaused {
-            Button(controller.pinReady ? "Pause with PIN…" : "Set up PIN…") { show(); controller.presentDeactivation() }
+            Button(controller.pinReady ? "Pause with PIN…" : "Set up PIN…") { navigation.path = []; show(); controller.presentDeactivation() }
                 .disabled(controller.busy)
         } else if controller.configurationEnabled == false || controller.protectionPaused {
             Button(controller.pinReady ? "Activate protection" : "Set up PIN…") {
@@ -127,25 +134,28 @@ private struct Dashboard: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             protection
-            Panel("Social & service blocks") {
-                HStack(alignment: .top) {
-                    VStack(alignment: .leading, spacing: 5) {
-                        Text(controller.protectedPINStatus == nil ? "Checking service settings…" :
-                            "\(controller.blockedServiceCount) of \(ServiceCatalog.optional.count) extra blocks on")
-                            .font(.callout.weight(.medium))
-                        Text("YouTube, Instagram, Reddit, X, and more.")
-                            .font(.caption).foregroundStyle(.secondary)
-                        Text("Unlock individual services with your PIN.")
-                            .font(.caption).foregroundStyle(.secondary)
+            Panel("Services") {
+                NavigationLink(value: AppRoute.services) {
+                    HStack {
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(controller.protectedPINStatus == nil ? "Checking services…" :
+                                "\(controller.blockedServiceCount) of \(ServiceCatalog.optional.count) blocked")
+                            Text("YouTube, Instagram, Reddit, X and more")
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
                     }
-                    Spacer()
-                    Button("Manage…") { openWindow(id: "services") }
+                    .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Manage blocked services")
             }
             FeedUpdateSummary(controller: controller)
             footer
         }
         .padding(24).frame(width: 440)
+        .navigationTitle("Purity Watch")
         .onAppear {
             NSApp.setActivationPolicy(.regular)
             controller.openDashboard = {
@@ -266,7 +276,7 @@ private struct Dashboard: View {
 }
 
 /// A titled, rounded group in the style of macOS grouped settings.
-private struct Panel<Accessory: View, Content: View>: View {
+struct Panel<Accessory: View, Content: View>: View {
     let title: String
     let accessory: Accessory
     let content: Content
@@ -374,7 +384,7 @@ private struct NotificationStatus: View {
 }
 
 /// A small icon that shows its details in a popover on click (and a tooltip on hover).
-private struct InfoButton: View {
+struct InfoButton: View {
     let systemImage: String
     let label: String
     let text: String

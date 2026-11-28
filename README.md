@@ -17,7 +17,7 @@ A native macOS menu-bar app and system-wide network filter for reducing access t
 
 ## Install
 
-Download a distribution DMG from [Releases](https://github.com/alexmercyadeiza/purity-watch/releases), when available. Only assets explicitly marked **Developer ID signed and notarized** are intended for installation on other Macs. Development-signed builds are limited to registered testing devices.
+Download a distribution DMG from [Releases](https://github.com/alexmercyadeiza/purity-watch/releases). Only assets explicitly marked **Developer ID signed and notarized** are intended for installation on other Macs. Development-signed builds are limited to registered testing devices.
 
 1. Open the DMG and drag **PurityWatch.app** to **Applications**. Run the app from Applications, not from the disk image.
 2. Choose a four-digit PIN, then activate protection.
@@ -25,7 +25,7 @@ Download a distribution DMG from [Releases](https://github.com/alexmercyadeiza/p
 4. Install SafeSearch routing as described below. Without routing, the filter rejects ordinary connections to managed search endpoints.
 5. Confirm the app shows **Protection enabled** and **PIN enforced by background service**.
 
-Choose **Manage…** under **Social & service blocks** to see every extra restriction. Unlocking YouTube, for example, allows its listed video/image delivery domains while keeping other services and adult-domain rules blocked. Each unlock requires the existing PIN and is saved across app/filter/Mac restarts. **Block** strengthens protection and needs no PIN. Adult and bypass blocks shown under **Always blocked** are not optional service exceptions. SafeSearch remains enforced for the supported routes.
+Open **Services** on the dashboard to see every extra restriction. Unlocking YouTube, for example, allows its listed video/image delivery domains while keeping other services and adult-domain rules blocked. Each unlock requires the existing PIN and is saved across app/filter/Mac restarts. **Block** strengthens protection and needs no PIN. Adult and bypass blocks shown under **Always on** are not optional service exceptions. SafeSearch remains enforced for the supported routes.
 
 PW cannot classify individual posts, images or videos inside an unlocked service. Changing a service setting affects new connections; restarting the browser closes existing connections. Corrupt/unreadable service settings revert to blocked behavior and cannot authorize an unlock.
 

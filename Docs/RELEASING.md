@@ -1,33 +1,60 @@
 # Releasing Purity Watch
 
-A development signature is not sufficient for public installation. Public DMGs require a Developer ID Application certificate, suitable Developer ID provisioning for both app and system extension, hardened runtime, notarization, and a stapled ticket.
+Public builds require Developer ID signing for the app and system extension, distribution provisioning, hardened runtime, notarization and a stapled ticket. Development signatures alone are not suitable for public installation.
 
-1. Run `swift test` and the Python hosts-installer tests.
-2. Set the app version/build and extension build in `project.yml`. Bump the extension build whenever provider/shared code changes: its XPC endpoint is versioned to avoid upgrade collisions.
-3. Generate the project with `xcodegen generate`.
-4. Create an archive using the Release configuration, your signing team, and Developer ID Application signing. Xcode's Organizer can manage distribution signing and notarization using the signed-in developer account.
-5. Export the Developer ID-signed application. Confirm both executable architectures if publishing a universal build.
-6. Use `Scripts/package-dmg.sh` to create a signed DMG containing the app, an Applications link, installation instructions, SafeSearch setup files, and licenses.
-7. Submit the DMG using `xcrun notarytool submit ... --keychain-profile ... --wait`, then staple and validate it. Keep credentials only in Keychain; never commit them.
-8. Verify the DMG signature, ticket, Gatekeeper assessment, mountability and contents. Test a clean install on a separate Mac before claiming broad compatibility.
-9. Publish matching source and a prerelease tag, DMG, and SHA-256 checksum. Do not label a development-signed or unnotarized artifact as a normal public installer.
+1. Run `swift test` and `python3 -m unittest discover -s Tests -p 'test_*.py'`.
+2. Set app/build versions in `project.yml`. Bump the extension build when provider/shared code changes; its XPC endpoint is versioned.
+3. Run `xcodegen generate`, archive both architectures, and distribute using an authorized paid Apple Developer team.
+4. Verify signatures, distribution entitlements, both architectures, stapling and Gatekeeper before packaging.
+5. Publish matching source, a prerelease tag, installer and SHA-256 checksums. Test a clean install on another Mac before claiming broad compatibility.
 
-Example archive (use your actual team ID):
+## Cloud-managed Developer ID signing
+
+Xcode can archive with development provisioning and re-sign for Developer ID distribution through its authenticated developer account. This avoids exporting private keys. The account needs the team's cloud-managed Developer ID permission. Never commit certificates, profiles, account credentials or local export options.
+
+Example optimized universal archive (use your own team ID):
 
 ```sh
 xcodebuild -project PurityWatch.xcodeproj -scheme PurityWatch \
-  -configuration Release -destination 'generic/platform=macOS' \
+  -configuration Debug -destination 'generic/platform=macOS' \
   -archivePath release/PurityWatch.xcarchive \
-  DEVELOPMENT_TEAM=YOURTEAMID CODE_SIGN_IDENTITY='Developer ID Application' \
+  DEVELOPMENT_TEAM=YOURTEAMID ARCHS='arm64 x86_64' ONLY_ACTIVE_ARCH=NO \
+  SWIFT_OPTIMIZATION_LEVEL=-O SWIFT_COMPILATION_MODE=wholemodule \
   -allowProvisioningUpdates archive
 ```
 
-Export/notarization may require the team's Account Holder to create or authorize Developer ID signing. Never revoke existing certificates as a shortcut.
+The Debug configuration selects development entitlements for archiving. Export must replace them with Developer ID system-extension entitlements. Both targets disable injected debugging entitlements and enable hardened runtime; verify the exported result.
 
-Package an already-exported distribution app:
+Create an ignored local export plist with `method=developer-id`, `destination=upload`, `signingStyle=automatic`, `teamID=YOURTEAMID` and `stripSwiftSymbols=true`. Submit and, after Apple accepts it, export the notarized application:
 
 ```sh
-Scripts/package-dmg.sh release/export/PurityWatch.app \
+xcodebuild -exportArchive -archivePath release/PurityWatch.xcarchive \
+  -exportPath release/upload -exportOptionsPlist ExportOptions.local.plist \
+  -allowProvisioningUpdates
+xcodebuild -exportNotarizedApp -archivePath release/PurityWatch.xcarchive \
+  -exportPath release/notarized
+codesign --verify --deep --strict release/notarized/PurityWatch.app
+xcrun stapler validate release/notarized/PurityWatch.app
+spctl --assess --type execute -vv release/notarized/PurityWatch.app
+```
+
+Upload success alone is not notarization acceptance. Inspect app and extension signatures/entitlements and confirm the distribution has no `get-task-allow` entitlement.
+
+When only cloud signing is available, package the verified, stapled app:
+
+```sh
+Scripts/package-dmg.sh release/notarized/PurityWatch.app --notarized-app \
+  dist/PurityWatch-0.4.0-beta.1.dmg
+```
+
+This mode produces a **DMG containing a Developer ID-signed, notarized and stapled app**. The DMG container is not separately signed or notarized. State this clearly in release notes. Mount the image and assess the contained app again; do not claim a signed-container ticket exists.
+
+## Optional locally signed DMG
+
+With a local Developer ID Application private key, the script can also sign the outer image:
+
+```sh
+Scripts/package-dmg.sh release/notarized/PurityWatch.app \
   'Developer ID Application: Your Organization (YOURTEAMID)' \
   dist/PurityWatch-0.4.0.dmg
 xcrun notarytool submit dist/PurityWatch-0.4.0.dmg \
@@ -35,7 +62,6 @@ xcrun notarytool submit dist/PurityWatch-0.4.0.dmg \
 xcrun stapler staple dist/PurityWatch-0.4.0.dmg
 xcrun stapler validate dist/PurityWatch-0.4.0.dmg
 spctl --assess --type open --context context:primary-signature -vv dist/PurityWatch-0.4.0.dmg
-shasum -a 256 dist/PurityWatch-0.4.0.dmg > dist/SHA256SUMS
 ```
 
-The separately installed SafeSearch hosts block is not removed by PIN pause or dragging the app to Trash. Include these instructions in every release. The Python setup dependency is a known first-release installation limitation.
+For either mode, inspect mounted contents, produce checksums only after finalizing assets, download published assets and compare their hashes. The DMG includes an Applications link, installation instructions, SafeSearch setup and licenses. The separate SafeSearch hosts setup requires Python 3/admin access and persists after PIN pause or app removal; include these instructions in every release.
